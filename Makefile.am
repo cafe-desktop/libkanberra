@@ -27,16 +27,8 @@ SUBDIRS = src gtkdoc
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = libkanberra.pc
 
-if HAVE_CTK_ANY
-
-if HAVE_CTK
-pkgconfig_DATA += libkanberra-ctk.pc
-endif
-
 if HAVE_CTK3
 pkgconfig_DATA += libkanberra-ctk3.pc
-endif
-
 endif
 
 DISTCHECK_CONFIGURE_FLAGS =  \

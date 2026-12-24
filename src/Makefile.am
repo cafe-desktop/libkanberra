@@ -16,7 +16,6 @@
 # License along with libkanberra. If not, see
 # <http://www.gnu.org/licenses/>.
 
-ctkmoduledir = @CTK_MODULES_DIR@
 ctk3moduledir = @CTK3_MODULES_DIR@
 
 plugindir = $(libdir)/libkanberra-@PACKAGE_VERSION@
@@ -317,7 +316,7 @@ endif
 endif
 endif
 
-if HAVE_CTK_ANY
+if HAVE_CTK3
 
 bin_PROGRAMS += \
 	kanberra-ctk-play
@@ -368,41 +367,6 @@ install-exec-hook:
 
 endif
 
-if HAVE_CTK
-
-lib_LTLIBRARIES += \
-	libkanberra-ctk.la
-
-ctkmodule_LTLIBRARIES = \
-	libkanberra-ctk-module.la
-
-libkanberra_ctk_la_SOURCES = \
-	kanberra-ctk.h \
-	kanberra-ctk.c
-libkanberra_ctk_la_CFLAGS = \
-	$(CTK_CFLAGS)
-libkanberra_ctk_la_LIBADD = \
-	$(CTK_LIBS) \
-	-lX11 \
-	libkanberra.la
-libkanberra_ctk_la_LDFLAGS = \
-	-export-dynamic -version-info $(LIBKANBERRA_CTK_VERSION_INFO)
-
-libkanberra_ctk_module_la_SOURCES = \
-	kanberra-ctk-module.c
-libkanberra_ctk_module_la_CFLAGS = \
-	$(CTK_CFLAGS)
-libkanberra_ctk_module_la_LIBADD = \
-	$(CTK_LIBS) \
-	-lX11 \
-	-lgmodule-2.0 \
-	libkanberra.la \
-	libkanberra-ctk.la
-libkanberra_ctk_module_la_LDFLAGS = \
-	-avoid-version -module -export-dynamic
-
-endif
-
 if HAVE_CTK3
 
 kanberra_ctk_play_LDADD = \
@@ -412,20 +376,9 @@ kanberra_ctk_play_LDADD = \
 kanberra_ctk_play_CFLAGS = \
 	$(CTK3_CFLAGS)
 
-else
-if HAVE_CTK
-
-kanberra_ctk_play_LDADD = \
-	$(CTK_LIBS) \
-	libkanberra.la \
-	libkanberra-ctk.la
-kanberra_ctk_play_CFLAGS = \
-	$(CTK_CFLAGS)
-
-endif
 endif
 
-if HAVE_CTK_ANY
+if HAVE_CTK3
 
 dist_gsdctkmodules_DATA = \
 	kanberra-ctk-module.desktop
