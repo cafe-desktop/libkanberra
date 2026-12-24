@@ -97,6 +97,10 @@ ka_context *ka_ctk_context_get(void) {
         return ka_ctk_context_get_for_screen(NULL);
 }
 
+static void context_destroy_notify(void *p) {
+        ka_context_destroy((ka_context *) p);
+}
+
 /**
  * ka_ctk_context_get_for_screen:
  * @screen: the #CdkScreen to get the context for, or %NULL to use
@@ -168,7 +172,7 @@ ka_context *ka_ctk_context_get_for_screen(CdkScreen *screen) {
                         g_debug("This Ctk+ version doesn't have the CtkSettings::ctk-enable-event-sounds property.");
         }
 
-        g_object_set_data_full(G_OBJECT(screen), "kanberra::ctk::context", c, (GDestroyNotify) ka_context_destroy);
+        g_object_set_data_full(G_OBJECT(screen), "kanberra::ctk::context", c, context_destroy_notify);
 
         return c;
 }
