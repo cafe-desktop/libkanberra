@@ -818,9 +818,8 @@ static void dispatch_sound_event(SoundEventData *d) {
 
 finish:
 
-        ;
-        /* if (ret != KA_SUCCESS) */
-        /*     g_warning("Failed to play event sound: %s", ka_strerror(ret)); */
+        if (ret != KA_SUCCESS)
+                g_debug("Failed to play event sound: %s", ka_strerror(ret));
 }
 
 static void dispatch_queue(void) {
