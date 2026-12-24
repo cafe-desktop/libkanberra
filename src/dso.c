@@ -176,7 +176,7 @@ static void* real_dlsym(lt_module m, const char *name, const char *symbol) {
         return lt_dlsym(m, symbol);
 }
 
-#define MAKE_FUNC_PTR(ret, args, x) ((ret (*) args ) (size_t) (x))
+#define MAKE_FUNC_PTR(ret, args, x) __extension__ ({ const void *_sym = (x); ((ret (*) args) (size_t) _sym); })
 #define GET_FUNC_PTR(module, name, symbol, ret, args) MAKE_FUNC_PTR(ret, args, real_dlsym((module), (name), (symbol)))
 
 int driver_open(ka_context *c) {
