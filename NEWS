@@ -1,3 +1,13 @@
+### libkanberra 2.1.0
+
+  * ci: single stub calling the shared workflow
+  * gtkdoc: use AM_CPPFLAGS instead of deprecated INCLUDES
+  * kanberra-ctk: Fix -Wcast-function-type warning
+  * dso: Fix -Wbad-function-cast warning in MAKE_FUNC_PTR
+  * kanberra-ctk-module: report failed event sounds via g_debug
+  * build: drop CTK2 support
+
+
 ### libkanberra 2.0.0
 
   * ci: some improvements
