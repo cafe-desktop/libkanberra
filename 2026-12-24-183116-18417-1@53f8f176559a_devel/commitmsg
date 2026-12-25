@@ -1,0 +1,7 @@
+build: drop CTK2 support
+
+ctk+-2.0 does not exist in Cafe Desktop (which only ships CTK3, its
+GTK3 fork), so the autodetected CTK2 build was dead code. Remove the
+CTK2 detection, the CTK2 variants of libkanberra-ctk and
+libkanberra-ctk-module, the libkanberra-ctk.pc package file, and fold
+the HAVE_CTK/HAVE_CTK_ANY conditionals into HAVE_CTK3.

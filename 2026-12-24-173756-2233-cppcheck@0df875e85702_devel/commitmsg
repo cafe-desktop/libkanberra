@@ -1,0 +1,1 @@
+dso: Fix -Wbad-function-cast warning in MAKE_FUNC_PTR

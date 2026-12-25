@@ -1,0 +1,4 @@
+gtkdoc: use AM_CPPFLAGS instead of deprecated INCLUDES
+
+Fixes the warning:
+gtkdoc/Makefile.am:70: warning: 'INCLUDES' is the old name for 'AM_CPPFLAGS' (or '*_CPPFLAGS')
